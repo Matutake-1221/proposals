@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta name="googlebot" content="noindex, nofollow">
+  <meta property="og:title" content="提案スキル チューニング前後の比較">
+  <meta property="og:description" content="同じスキルでも、渡す材料の質が変わると出力がどう変わるか。指導助言削減提案を題材に図解します。">
+  <meta property="og:type" content="article">
+  <title>提案スキル チューニング前後の比較</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23FFFFFF'/><rect x='8' y='8' width='84' height='84' rx='14' fill='none' stroke='%233B82F6' stroke-width='4'/><circle cx='32' cy='40' r='10' fill='%233B82F6' opacity='0.8'/><circle cx='68' cy='40' r='10' fill='%2360A5FA' opacity='0.8'/><rect x='25' y='62' width='50' height='6' rx='3' fill='%2394A3B8' opacity='0.6'/><rect x='30' y='74' width='40' height='6' rx='3' fill='%2394A3B8' opacity='0.3'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ads: {
+              bg: '#FFFFFF',
+              surface: '#F8FAFC',
+              hover: '#F1F5F9',
+              border: '#E2E8F0',
+              accent: '#3B82F6',
+              'accent-light': '#2563EB',
+              text: '#1E293B',
+              muted: '#64748B',
+              dim: '#94A3B8',
+              positive: '#10B981',
+              negative: '#EF4444',
+              warning: '#F59E0B',
+            }
+          },
+          fontFamily: {
+            sans: ['"Noto Sans JP"', '"Hiragino Sans"', '"Hiragino Kaku Gothic ProN"', '"Yu Gothic UI"', '"Meiryo"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @media print {
+      .no-print { display: none !important; }
+      body { border-top: none !important; }
+      .rounded-xl { break-inside: avoid; }
+      .md\:flex-row { flex-direction: row !important; }
+      .md\:hidden { display: none !important; }
+      .hidden.md\:block { display: block !important; }
+      .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+      .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+      .md\:mb-20 { margin-bottom: 5rem !important; }
+      .md\:py-16 { padding-top: 4rem !important; padding-bottom: 4rem !important; }
+      .bg-clip-text.text-transparent {
+        -webkit-background-clip: initial !important;
+        background-clip: initial !important;
+        color: #2563EB !important;
+        -webkit-text-fill-color: #2563EB !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-ads-bg text-slate-600 antialiased leading-relaxed border-t-4 border-ads-accent">
+  <div class="no-print max-w-3xl mx-auto px-5 pt-2 flex justify-end">
+    <button onclick="window.print()" class="flex items-center gap-1.5 text-xs text-ads-dim hover:text-ads-accent transition-colors cursor-pointer">
+      <i data-lucide="download" class="w-3.5 h-3.5"></i>
+      PDF
+    </button>
+  </div>
+  <main class="max-w-3xl mx-auto px-5 py-10 md:py-16">
+<!-- CONTENT_START -->
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<div class="text-center mb-8 md:mb-10">
+  <div class="inline-flex items-center gap-2 bg-ads-accent/10 text-ads-accent-light px-4 py-1.5 rounded-full text-sm font-medium mb-6">
+    <i data-lucide="sliders" class="w-4 h-4"></i>
+    実務ノウハウ
+  </div>
+  <h1 class="text-3xl md:text-4xl font-black text-slate-900 tracking-tight mb-6">
+    提案スキル チューニング前後の比較
+  </h1>
+  <p class="text-lg text-ads-muted max-w-xl mx-auto leading-relaxed">
+    「教育委員会の指導助言を2回から1回に削減」という提案を題材に、<br>
+    スキルへの材料の質を上げることで出力がどう変わったかを図解します。
+  </p>
+</div>
+
+
+<!-- ============================================================
+     ONE-PAGE SUMMARY
+     ============================================================ -->
+<div class="bg-ads-surface border border-ads-border rounded-2xl p-6 md:p-10 mb-6">
+
+  <!-- 前提 -->
+  <div class="bg-ads-accent/5 border border-ads-accent/20 rounded-xl p-4 mb-8 flex items-start gap-3">
+    <i data-lucide="info" class="w-4 h-4 text-ads-accent-light flex-shrink-0 mt-0.5"></i>
+    <p class="text-sm text-ads-muted leading-relaxed">
+      <strong class="text-slate-900">どちらの提案文も、同じ writing-proposals スキルで作成しています。</strong><br>
+      変えたのはスキル自体ではなく、スキルに渡した材料（対話による上流設計）の質です。
+    </p>
+  </div>
+
+  <div class="text-center mb-8">
+    <p class="text-xl md:text-2xl font-black text-slate-900 mb-2">
+      材料が変わると、出力が変わる
+    </p>
+    <p class="text-sm text-ads-muted">スキルへの入力（材料）の深掘りが、提案文の完成度を決める</p>
+  </div>
+
+  <!-- 材料 → 出力 の対比 -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+    <!-- チューニング前 -->
+    <div class="border border-red-200 rounded-xl overflow-hidden">
+      <div class="bg-red-500/8 px-5 py-3 border-b border-red-200">
+        <div class="text-xs font-bold text-red-600 tracking-wider">チューニング前（現行版）</div>
+      </div>
+      <div class="p-5 space-y-4">
+        <div>
+          <div class="text-[11px] font-bold text-ads-dim tracking-wider mb-1.5">スキルに渡した材料</div>
+          <div class="space-y-1.5 text-sm">
+            <div class="flex items-start gap-2"><i data-lucide="minus" class="w-3.5 h-3.5 text-red-400 flex-shrink-0 mt-0.5"></i><span class="text-ads-muted">承認者：「稟議ライン全体」（曖昧）</span></div>
+            <div class="flex items-start gap-2"><i data-lucide="minus" class="w-3.5 h-3.5 text-red-400 flex-shrink-0 mt-0.5"></i><span class="text-ads-muted">相手の問い：「目的・質が落ちないか」（抽象的）</span></div>
+            <div class="flex items-start gap-2"><i data-lucide="minus" class="w-3.5 h-3.5 text-red-400 flex-shrink-0 mt-0.5"></i><span class="text-ads-muted">根拠：数字のみ。現場の実態なし</span></div>
+          </div>
+        </div>
+        <div class="border-t border-ads-border/50 pt-4">
+          <div class="text-[11px] font-bold text-ads-dim tracking-wider mb-1.5">出力（提案文）の状態</div>
+          <div class="space-y-1.5 text-sm">
+            <div class="flex items-start gap-2"><i data-lucide="x" class="w-3.5 h-3.5 text-red-400 flex-shrink-0 mt-0.5"></i><span class="text-ads-muted">である調。試行・可逆性の記載なし</span></div>
+            <div class="flex items-start gap-2"><i data-lucide="x" class="w-3.5 h-3.5 text-red-400 flex-shrink-0 mt-0.5"></i><span class="text-ads-muted">課題の描写が構造論にとどまる</span></div>
+            <div class="flex items-start gap-2"><i data-lucide="x" class="w-3.5 h-3.5 text-red-400 flex-shrink-0 mt-0.5"></i><span class="text-ads-muted">リスク対策が委員・学識への追加負担</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- チューニング後 -->
+    <div class="border border-emerald-200 rounded-xl overflow-hidden">
+      <div class="bg-emerald-500/8 px-5 py-3 border-b border-emerald-200">
+        <div class="text-xs font-bold text-emerald-600 tracking-wider">チューニング後</div>
+      </div>
+      <div class="p-5 space-y-4">
+        <div>
+          <div class="text-[11px] font-bold text-ads-dim tracking-wider mb-1.5">スキルに渡した材料</div>
+          <div class="space-y-1.5 text-sm">
+            <div class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500 flex-shrink-0 mt-0.5"></i><span class="text-ads-muted">承認者：<strong class="text-slate-700">教育部長・課長</strong>（特定）</span></div>
+            <div class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500 flex-shrink-0 mt-0.5"></i><span class="text-ads-muted">相手の問い：<strong class="text-slate-700">「削減で質が下がらないか」</strong>（具体）</span></div>
+            <div class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500 flex-shrink-0 mt-0.5"></i><span class="text-ads-muted">根拠：数字＋<strong class="text-slate-700">「形骸化」という現場の実態</strong></span></div>
+          </div>
+        </div>
+        <div class="border-t border-ads-border/50 pt-4">
+          <div class="text-[11px] font-bold text-ads-dim tracking-wider mb-1.5">出力（提案文）の状態</div>
+          <div class="space-y-1.5 text-sm">
+            <div class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500 flex-shrink-0 mt-0.5"></i><span class="text-ads-muted">ですます調。冒頭に試行・可逆性を配置</span></div>
+            <div class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500 flex-shrink-0 mt-0.5"></i><span class="text-ads-muted">課題が「担当者の主体性喪失」まで踏み込む</span></div>
+            <div class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500 flex-shrink-0 mt-0.5"></i><span class="text-ads-muted">リスク対策は事実で反論＋書面通知のみ</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- チューニングの中身をピルで -->
+  <div class="flex items-center gap-4 mb-5">
+    <div class="flex-1 border-t border-ads-border/50"></div>
+    <div class="text-[11px] text-ads-dim font-medium">チューニングで深掘りした3点</div>
+    <div class="flex-1 border-t border-ads-border/50"></div>
+  </div>
+  <div class="flex flex-wrap justify-center gap-2">
+    <div class="flex items-center gap-1.5 bg-white border border-ads-border rounded-full px-3.5 py-1.5 text-xs text-slate-700">
+      <i data-lucide="user" class="w-3.5 h-3.5 text-ads-accent"></i>
+      承認者を稟議ライン全体→部長・課長に絞った
+    </div>
+    <div class="flex items-center gap-1.5 bg-white border border-ads-border rounded-full px-3.5 py-1.5 text-xs text-slate-700">
+      <i data-lucide="help-circle" class="w-3.5 h-3.5 text-ads-accent"></i>
+      相手の問いを「質が下がらないか」に特定した
+    </div>
+    <div class="flex items-center gap-1.5 bg-white border border-ads-border rounded-full px-3.5 py-1.5 text-xs text-slate-700">
+      <i data-lucide="alert-triangle" class="w-3.5 h-3.5 text-ads-accent"></i>
+      「形骸化」という現場の実態を根拠に加えた
+    </div>
+  </div>
+
+</div>
+
+<p class="text-center text-ads-muted mb-16 md:mb-20">
+  ここから、チューニングのプロセス・提案文の変化・工夫・苦戦ポイントを順に解説します。
+</p>
+
+
+<!-- ============================================================
+     SECTION 1: チューニングのプロセス
+     ============================================================ -->
+<section class="mb-16 md:mb-20">
+  <div class="flex items-center gap-3 mb-8">
+    <div class="flex items-center justify-center w-10 h-10 rounded-lg bg-blue-500/10 flex-shrink-0">
+      <i data-lucide="git-branch" class="w-5 h-5 text-blue-600"></i>
+    </div>
+    <h2 class="text-xl md:text-2xl font-bold text-slate-900">チューニングのプロセス：対話で材料を深掘りした</h2>
+  </div>
+
+  <p class="mb-8 leading-relaxed">
+    スキルは書き始める前に5つの材料を対話で引き出します。現行版では②③④の精度が不十分でした。チューニングとは、この3つを対話でより具体的に詰め直すことです。
+  </p>
+
+  <!-- 5材料の比較テーブル -->
+  <div class="bg-ads-surface border border-ads-border rounded-xl overflow-hidden mb-8">
+    <div class="px-6 py-4 border-b border-ads-border/50">
+      <h3 class="font-bold text-slate-900 text-sm">スキルへの材料：チューニング前後の比較</h3>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="border-b border-ads-border/50">
+            <th class="text-left px-5 py-3 text-ads-dim font-medium text-xs w-8">#</th>
+            <th class="text-left px-4 py-3 text-ads-dim font-medium text-xs w-24">材料</th>
+            <th class="text-left px-4 py-3 text-ads-dim font-medium text-xs">チューニング前</th>
+            <th class="text-left px-4 py-3 text-ads-dim font-medium text-xs">チューニング後</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-b border-ads-border/30">
+            <td class="px-5 py-4 text-ads-dim font-mono text-xs">①</td>
+            <td class="px-4 py-4 text-slate-700 font-medium text-xs">何を変えたいか</td>
+            <td class="px-4 py-4 text-ads-muted">指導助言を2回→1回に削減</td>
+            <td class="px-4 py-4 text-ads-muted">指導助言を2回→1回に削減 <span class="text-ads-dim text-xs">（同じ）</span></td>
+          </tr>
+          <tr class="border-b border-ads-border/30 bg-red-500/3">
+            <td class="px-5 py-4 text-ads-dim font-mono text-xs">②</td>
+            <td class="px-4 py-4 text-slate-700 font-medium text-xs">決めるのは誰か</td>
+            <td class="px-4 py-4"><span class="text-red-600">課長→次長→部長→教育長の稟議ライン全体</span><br><span class="text-[11px] text-ads-dim">誰の関心に答えるか定まらない</span></td>
+            <td class="px-4 py-4"><strong class="text-emerald-700">教育部長・課長</strong><br><span class="text-[11px] text-ads-dim">最初に承認する実務上の決定者に絞った</span></td>
+          </tr>
+          <tr class="border-b border-ads-border/30 bg-red-500/3">
+            <td class="px-5 py-4 text-ads-dim font-mono text-xs">③</td>
+            <td class="px-4 py-4 text-slate-700 font-medium text-xs">相手の問いは</td>
+            <td class="px-4 py-4"><span class="text-red-600">「目的・質が落ちないか」</span><br><span class="text-[11px] text-ads-dim">曖昧で構成の軸にならない</span></td>
+            <td class="px-4 py-4"><strong class="text-emerald-700">「削減で報告書の質が下がらないか」</strong><br><span class="text-[11px] text-ads-dim">AIの推奨案で言語化が進んだ</span></td>
+          </tr>
+          <tr class="bg-red-500/3">
+            <td class="px-5 py-4 text-ads-dim font-mono text-xs">④</td>
+            <td class="px-4 py-4 text-slate-700 font-medium text-xs">根拠となる事実</td>
+            <td class="px-4 py-4"><span class="text-red-600">数字のみ（25工程・7回・14日）</span><br><span class="text-[11px] text-ads-dim">現場の実態が入っていない</span></td>
+            <td class="px-4 py-4"><strong class="text-emerald-700">数字＋「2回目は表現調整が主体」「どうせまた修正が入るという意識による形骸化」</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="bg-blue-500/5 border border-blue-500/20 rounded-xl p-5">
+    <div class="flex items-start gap-3">
+      <i data-lucide="lightbulb" class="w-4 h-4 text-blue-600 flex-shrink-0 mt-0.5"></i>
+      <p class="text-sm text-ads-muted leading-relaxed">
+        スキルは材料をまとめて聞かず、<strong class="text-slate-800">1問ずつ推奨案つきで確認します。</strong>特に③は答えにくいため、AIが「◯◯ではないですか？」と仮説を先に出す設計になっています。この設計があったからこそ、今回③の精度を上げることができました。
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     SECTION 2: 提案文の変化（4か所）
+     ============================================================ -->
+<section class="mb-16 md:mb-20">
+  <div class="flex items-center gap-3 mb-8">
+    <div class="flex items-center justify-center w-10 h-10 rounded-lg bg-amber-500/10 flex-shrink-0">
+      <i data-lucide="file-diff" class="w-5 h-5 text-amber-600"></i>
+    </div>
+    <h2 class="text-xl md:text-2xl font-bold text-slate-900">提案文の変化：材料の精度が出力に与えた影響</h2>
+  </div>
+
+  <p class="mb-8 leading-relaxed">
+    材料を深掘りした結果、提案文は4か所が変わりました。「どの材料が変わったから、この部分が変わった」という因果とあわせて見ていきます。
+  </p>
+
+  <!-- 変化1 -->
+  <div class="mb-5 bg-ads-surface border border-ads-border rounded-xl overflow-hidden">
+    <div class="px-5 py-3.5 border-b border-ads-border/50 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-6 h-6 rounded-full bg-ads-accent text-white text-xs font-bold flex items-center justify-center flex-shrink-0">1</div>
+        <h3 class="font-bold text-slate-900 text-sm">文体・冒頭の構成</h3>
+      </div>
+      <div class="text-[11px] text-ads-dim bg-ads-hover rounded-full px-3 py-1">材料②承認者の特定 が起点</div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-ads-border/50">
+      <div class="p-5">
+        <div class="text-xs font-bold text-red-500 mb-2">チューニング前</div>
+        <div class="bg-red-500/5 border border-red-200 rounded-lg p-3 text-sm text-ads-muted font-mono leading-relaxed">
+          …スリム化を<span class="text-red-600">図られたい。</span><br>
+          <span class="text-ads-dim text-xs">（2行目：なし）</span>
+        </div>
+      </div>
+      <div class="p-5">
+        <div class="text-xs font-bold text-emerald-600 mb-2">チューニング後</div>
+        <div class="bg-emerald-500/5 border border-emerald-200 rounded-lg p-3 text-sm text-ads-muted font-mono leading-relaxed">
+          …スリム化を<strong class="text-slate-800">図られたく存じます。</strong><br>
+          <strong class="text-slate-800">まずは今年度を試行期間として</strong>1年度実施し…
+        </div>
+      </div>
+    </div>
+    <div class="px-5 pb-4 pt-3 text-xs text-ads-muted flex items-start gap-2">
+      <i data-lucide="corner-down-right" class="w-3.5 h-3.5 text-ads-dim flex-shrink-0 mt-0.5"></i>
+      承認者が「部長・課長」と特定されたことで、敬語と責任リスクへの配慮（試行・可逆性）が必要と判断できた。
+    </div>
+  </div>
+
+  <!-- 変化2 -->
+  <div class="mb-5 bg-ads-surface border border-ads-border rounded-xl overflow-hidden">
+    <div class="px-5 py-3.5 border-b border-ads-border/50 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-6 h-6 rounded-full bg-ads-accent text-white text-xs font-bold flex items-center justify-center flex-shrink-0">2</div>
+        <h3 class="font-bold text-slate-900 text-sm">現状の課題：形骸化の実態を追加</h3>
+      </div>
+      <div class="text-[11px] text-ads-dim bg-ads-hover rounded-full px-3 py-1">材料④根拠の深掘り が起点</div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-ads-border/50">
+      <div class="p-5">
+        <div class="text-xs font-bold text-red-500 mb-2">チューニング前</div>
+        <div class="bg-red-500/5 border border-red-200 rounded-lg p-3 text-sm text-ads-muted leading-relaxed">
+          修正するたびに次の指摘が生まれる構造上、<span class="text-red-600">回数を重ねるほど修正は際限なく膨らむ。</span>報告・指導助言の回数を増やすことが、報告書の質の向上に直結していない状態となっている。
+        </div>
+      </div>
+      <div class="p-5">
+        <div class="text-xs font-bold text-emerald-600 mb-2">チューニング後</div>
+        <div class="bg-emerald-500/5 border border-emerald-200 rounded-lg p-3 text-sm text-ads-muted leading-relaxed">
+          …根本的な内容への審議ではなく、表現の調整が主体となっており…<br><br>
+          <strong class="text-slate-800">各所属担当者の間に「どうせまた修正が入る」という意識が生まれやすくなっています。</strong>…自ら報告書の質を高めようとする主体性が失われることへの懸念があります。
+        </div>
+      </div>
+    </div>
+    <div class="px-5 pb-4 pt-3 text-xs text-ads-muted flex items-start gap-2">
+      <i data-lucide="corner-down-right" class="w-3.5 h-3.5 text-ads-dim flex-shrink-0 mt-0.5"></i>
+      「形骸化」という現場の実態を根拠に加えたことで、承認者の懸念「質が下がらないか」を逆手に取る構成が可能になった。
+    </div>
+  </div>
+
+  <!-- 変化3 -->
+  <div class="mb-5 bg-ads-surface border border-ads-border rounded-xl overflow-hidden">
+    <div class="px-5 py-3.5 border-b border-ads-border/50 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-6 h-6 rounded-full bg-ads-accent text-white text-xs font-bold flex items-center justify-center flex-shrink-0">3</div>
+        <h3 class="font-bold text-slate-900 text-sm">見出し変更・配慮文の削除</h3>
+      </div>
+      <div class="text-[11px] text-ads-dim bg-ads-hover rounded-full px-3 py-1">材料②承認者の特定 が起点</div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-ads-border/50">
+      <div class="p-5">
+        <div class="text-xs font-bold text-red-500 mb-2">チューニング前</div>
+        <p class="text-sm font-bold text-red-600 mb-2">◎ 削減の効果と提案理由</p>
+        <div class="bg-red-500/5 border border-red-200 rounded-lg p-3 text-sm text-ads-muted leading-relaxed">
+          <span class="text-red-600">現行の2回実施は、慎重な審議を積み重ねる体制として一定の意義を果たしてきた。</span>しかし現在は…
+        </div>
+      </div>
+      <div class="p-5">
+        <div class="text-xs font-bold text-emerald-600 mb-2">チューニング後</div>
+        <p class="text-sm font-bold text-emerald-700 mb-2">◎ 削減の効果</p>
+        <div class="bg-emerald-500/5 border border-emerald-200 rounded-lg p-3 text-sm text-ads-muted leading-relaxed">
+          <strong class="text-slate-800">回数を絞ることで「この1回で完結させる」という意識が</strong>担当者・委員・学識経験者の間に生まれ、主体的な関与が促される効果も期待できます。
+        </div>
+      </div>
+    </div>
+    <div class="px-5 pb-4 pt-3 text-xs text-ads-muted flex items-start gap-2">
+      <i data-lucide="corner-down-right" class="w-3.5 h-3.5 text-ads-dim flex-shrink-0 mt-0.5"></i>
+      承認者（部長・課長）は2回体制を作った当事者ではないと判断。メンツへの配慮文は不要として削除し、主体性向上の効果説明に置き換えた。
+    </div>
+  </div>
+
+  <!-- 変化4 -->
+  <div class="mb-5 bg-ads-surface border border-ads-border rounded-xl overflow-hidden">
+    <div class="px-5 py-3.5 border-b border-ads-border/50 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-6 h-6 rounded-full bg-ads-accent text-white text-xs font-bold flex items-center justify-center flex-shrink-0">4</div>
+        <h3 class="font-bold text-slate-900 text-sm">リスク対策：対策で担保 → 事実で反論</h3>
+      </div>
+      <div class="text-[11px] text-ads-dim bg-ads-hover rounded-full px-3 py-1">材料③相手の問い＋④根拠 が起点</div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-ads-border/50">
+      <div class="p-5">
+        <div class="text-xs font-bold text-red-500 mb-2">チューニング前</div>
+        <div class="bg-red-500/5 border border-red-200 rounded-lg p-3 text-sm text-ads-muted space-y-1.5">
+          <div>対策：</div>
+          <div>・<span class="text-red-600">事前資料を充実させ</span>、審議の焦点を絞る</div>
+          <div>・指摘への対応状況を<span class="text-red-600">書面で丁寧に示す</span></div>
+          <div>・試験的に1年度実施し、次年度以降に検討</div>
+        </div>
+      </div>
+      <div class="p-5">
+        <div class="text-xs font-bold text-emerald-600 mb-2">チューニング後</div>
+        <div class="bg-emerald-500/5 border border-emerald-200 rounded-lg p-3 text-sm text-ads-muted space-y-1.5">
+          <div><strong class="text-slate-800">2回目の指摘は表現の調整が主体。実質的な審議はすでに1回目で完結しており</strong>、リスクは小さいと判断しています。</div>
+          <div class="pt-1">・意見反映一覧を書面通知（委員の負担ゼロ）</div>
+          <div>・試行期間。問題があれば2回体制へ戻せる</div>
+        </div>
+      </div>
+    </div>
+    <div class="px-5 pb-4 pt-3 text-xs text-ads-muted flex items-start gap-2">
+      <i data-lucide="corner-down-right" class="w-3.5 h-3.5 text-ads-dim flex-shrink-0 mt-0.5"></i>
+      相手の問いが「質が下がらないか」と特定されたため、「対策で担保」より「事実で直接反論」する方が強いと判断。④の根拠（2回目は表現調整が主体）がその事実になった。
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     SECTION 3: 工夫ポイント
+     ============================================================ -->
+<section class="mb-16 md:mb-20">
+  <div class="flex items-center gap-3 mb-8">
+    <div class="flex items-center justify-center w-10 h-10 rounded-lg bg-emerald-500/10 flex-shrink-0">
+      <i data-lucide="zap" class="w-5 h-5 text-emerald-600"></i>
+    </div>
+    <h2 class="text-xl md:text-2xl font-bold text-slate-900">工夫ポイント：うまくいったこと</h2>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div class="flex gap-4 bg-ads-surface border border-ads-border rounded-xl p-5">
+      <div class="w-10 h-10 rounded-lg bg-emerald-500/10 flex items-center justify-center flex-shrink-0">
+        <i data-lucide="flip-vertical" class="w-5 h-5 text-emerald-600"></i>
+      </div>
+      <div>
+        <h3 class="font-bold text-slate-900 mb-2">承認者の懸念を削減の根拠に変換</h3>
+        <p class="text-sm text-ads-muted leading-relaxed">
+          「質が下がらないか」という懸念に対し、「2回やっているから逆に質が下がっている（形骸化）」という論点を立てた。相手が一番不安に思っていることを、削減理由に変換できた。
+        </p>
+      </div>
+    </div>
+
+    <div class="flex gap-4 bg-ads-surface border border-ads-border rounded-xl p-5">
+      <div class="w-10 h-10 rounded-lg bg-blue-500/10 flex items-center justify-center flex-shrink-0">
+        <i data-lucide="shield-check" class="w-5 h-5 text-blue-600"></i>
+      </div>
+      <div>
+        <h3 class="font-bold text-slate-900 mb-2">承認者の責任リスクを冒頭で解消</h3>
+        <p class="text-sm text-ads-muted leading-relaxed">
+          「試行期間・可逆性」を冒頭2行目に置いた。「万が一ダメなら戻せる」と先に見せることで、後の本文を読む心理的ハードルを下げる設計にした。
+        </p>
+      </div>
+    </div>
+
+    <div class="flex gap-4 bg-ads-surface border border-ads-border rounded-xl p-5">
+      <div class="w-10 h-10 rounded-lg bg-purple-500/10 flex items-center justify-center flex-shrink-0">
+        <i data-lucide="user-x" class="w-5 h-5 text-purple-600"></i>
+      </div>
+      <div>
+        <h3 class="font-bold text-slate-900 mb-2">対策の「相手への負担」を確認してから選ぶ</h3>
+        <p class="text-sm text-ads-muted leading-relaxed">
+          「事前資料を充実させる」は委員・学識が事前に読む手間が増える対策。「書面通知（意見反映一覧）」は委員の手間を増やさず安心感を与えられると判断し、後者のみに絞った。
+        </p>
+      </div>
+    </div>
+
+    <div class="flex gap-4 bg-ads-surface border border-ads-border rounded-xl p-5">
+      <div class="w-10 h-10 rounded-lg bg-amber-500/10 flex items-center justify-center flex-shrink-0">
+        <i data-lucide="rotate-ccw" class="w-5 h-5 text-amber-600"></i>
+      </div>
+      <div>
+        <h3 class="font-bold text-slate-900 mb-2">「変化を嫌う」組織体質への対処として可逆性を盛り込んだ</h3>
+        <p class="text-sm text-ads-muted leading-relaxed">
+          現行の仕組みを変える提案は「以前のやり方が間違っていたのか」と受け取られやすい。「試行期間・問題があれば2回体制に戻せる」という可逆性を明示することで、変化への抵抗を下げ、承認のハードルを「全否定か全肯定か」から「まず試してみる」へと切り替えられた。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     SECTION 4: 苦戦ポイント
+     ============================================================ -->
+<section class="mb-16 md:mb-20">
+  <div class="flex items-center gap-3 mb-8">
+    <div class="flex items-center justify-center w-10 h-10 rounded-lg bg-red-500/10 flex-shrink-0">
+      <i data-lucide="cloud-lightning" class="w-5 h-5 text-red-600"></i>
+    </div>
+    <h2 class="text-xl md:text-2xl font-bold text-slate-900">苦戦ポイント：難しかったこと</h2>
+  </div>
+
+  <div class="space-y-4">
+
+    <div class="bg-ads-surface border border-ads-border rounded-xl overflow-hidden">
+      <div class="flex items-center gap-3 px-5 py-4 bg-red-500/5 border-b border-ads-border/50">
+        <i data-lucide="message-circle-question" class="w-4 h-4 text-red-500 flex-shrink-0"></i>
+        <h3 class="font-bold text-red-700 text-sm">③「相手の問い」は自分では言語化できなかった</h3>
+      </div>
+      <div class="p-5">
+        <p class="text-sm text-ads-muted leading-relaxed mb-3">
+          スキルが最も重視する「承認者の頭の中の問い」は、問われても答えにくい。現行版では「目的・質が落ちないか」と選んだが曖昧なまま。AIがあらかじめ推奨案（「質が下がらないか？」）を提示してくれたことで、初めて言語化できた。
+        </p>
+        <div class="bg-amber-500/5 border border-amber-200 rounded-lg p-3 text-xs text-amber-800">
+          学び: ③は「選択肢で選ばせる形」でないと答えが出ない。AIが仮説を先に出す設計が機能したポイント。
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-ads-surface border border-ads-border rounded-xl overflow-hidden">
+      <div class="flex items-center gap-3 px-5 py-4 bg-red-500/5 border-b border-ads-border/50">
+        <i data-lucide="users" class="w-4 h-4 text-red-500 flex-shrink-0"></i>
+        <h3 class="font-bold text-red-700 text-sm">承認者を絞り込むまで、構成の方針が決まらなかった</h3>
+      </div>
+      <div class="p-5">
+        <p class="text-sm text-ads-muted leading-relaxed mb-3">
+          最初は「稟議ライン全体（課長→次長→部長→教育長）」を対象にしていた。誰の関心に答えるかが定まらず、「何を一番最初に書くべきか」が見えなかった。「教育部長・課長」に絞った瞬間、「質」が最大の関心だと確定し、構成が一気に決まった。
+        </p>
+        <div class="bg-amber-500/5 border border-amber-200 rounded-lg p-3 text-xs text-amber-800">
+          学び: ②承認者と③相手の問いはセット。②が曖昧なままでは③は確定できず、提案文全体の構成も定まらない。
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-ads-surface border border-ads-border rounded-xl overflow-hidden">
+      <div class="flex items-center gap-3 px-5 py-4 bg-red-500/5 border-b border-ads-border/50">
+        <i data-lucide="scale" class="w-4 h-4 text-red-500 flex-shrink-0"></i>
+        <h3 class="font-bold text-red-700 text-sm">「メンツへの配慮文」をどこまで書くか迷った</h3>
+      </div>
+      <div class="p-5">
+        <p class="text-sm text-ads-muted leading-relaxed mb-3">
+          現行版には「現行の2回実施は一定の意義を果たしてきた」という配慮文を入れた。チューニング後は削除している。「過去を否定しない」というスキルの原則と、余分な配慮が説得力を落とすという懸念のバランスが難しかった。
+        </p>
+        <div class="bg-amber-500/5 border border-amber-200 rounded-lg p-3 text-xs text-amber-800">
+          学び: 配慮文は「相手が傷つく可能性がある場合」に使う。承認者（部長・課長）は2回体制の設計当事者ではないため、不要と判断できた。判断基準は「誰が読むか」。
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ============================================================
+     SECTION 5: まとめ
+     ============================================================ -->
+<section>
+  <div class="flex items-center gap-3 mb-8">
+    <div class="flex items-center justify-center w-10 h-10 rounded-lg bg-ads-accent/10 flex-shrink-0">
+      <i data-lucide="check-circle" class="w-5 h-5 text-ads-accent-light"></i>
+    </div>
+    <h2 class="text-xl md:text-2xl font-bold text-slate-900">まとめ：スキルをチューニングするための3つの問い</h2>
+  </div>
+
+  <div class="space-y-3 mb-10">
+    <div class="bg-ads-surface border border-ads-border rounded-xl p-5 border-l-4 border-l-blue-500">
+      <div class="flex items-start gap-4">
+        <div class="text-2xl font-black text-blue-500 leading-none flex-shrink-0 mt-1">01</div>
+        <div>
+          <h3 class="font-bold text-slate-900 mb-1">承認者を「最初に判断する一人」に絞れているか</h3>
+          <p class="text-sm text-ads-muted leading-relaxed">稟議ライン全体ではなく、最初の関門となる一人を特定する。その人の関心が定まって初めて、何を先に書くかが決まる。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-ads-surface border border-ads-border rounded-xl p-5 border-l-4 border-l-amber-500">
+      <div class="flex items-start gap-4">
+        <div class="text-2xl font-black text-amber-500 leading-none flex-shrink-0 mt-1">02</div>
+        <div>
+          <h3 class="font-bold text-slate-900 mb-1">相手の問いに「事実で」答えられる根拠があるか</h3>
+          <p class="text-sm text-ads-muted leading-relaxed">「対策で担保する」より「事実で反論する」方が強い。現場の実態（形骸化、2回目の指摘内容）を根拠に加えることで初めて可能になる。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-ads-surface border border-ads-border rounded-xl p-5 border-l-4 border-l-emerald-500">
+      <div class="flex items-start gap-4">
+        <div class="text-2xl font-black text-emerald-500 leading-none flex-shrink-0 mt-1">03</div>
+        <div>
+          <h3 class="font-bold text-slate-900 mb-1">リスク対策の「手間」が誰に向かっているか確認したか</h3>
+          <p class="text-sm text-ads-muted leading-relaxed">対策が承認者・委員・学識のどこに手間を生むかを確認する。良さそうに見える対策でも、意図しない相手への負担になっている場合がある。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-center bg-ads-accent/5 border border-ads-accent/10 rounded-xl p-8 md:p-10">
+    <i data-lucide="sliders" class="w-8 h-8 text-ads-accent mx-auto mb-4"></i>
+    <p class="text-lg font-bold text-slate-900 mb-3">スキルのチューニング＝材料の精度を上げること。</p>
+    <p class="text-ads-muted max-w-lg mx-auto leading-relaxed">
+      スキル自体を書き換えなくても、渡す材料の質が変われば出力は変わります。上流設計に時間をかけるほど、スキルはより鋭い提案文を返してきます。
+    </p>
+  </div>
+</section>
+
+<!-- CONTENT_END -->
+  </main>
+  <footer class="max-w-3xl mx-auto px-5 pb-10 pt-6 border-t border-ads-border/30">
+    <p class="text-xs text-ads-dim text-center">AI-Driven School の図解ツールで作成</p>
+  </footer>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>
